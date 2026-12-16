@@ -8,6 +8,12 @@ import { MetaHeader } from "~~/components/MetaHeader";
 import { useGlobalState } from "~~/services/store/store";
 import { web3AuthInstance } from "~~/services/web3/wagmiConnectors";
 
+const recordStorageKeys = [
+  "eat-the-bop-area-1-best",
+  "eat-the-bop-area-2-best",
+  "eat-the-bop-area-3-best",
+];
+
 const areas = [
   {
     number: "01",
@@ -41,6 +47,20 @@ const areas = [
 const Home: NextPage = () => {
   const setUserInfo = useGlobalState(state => state.setUserInfo);
   const { connector } = useAccount();
+  const [personalBests, setPersonalBests] = React.useState<number[]>([0, 0, 0]);
+
+  useEffect(() => {
+    try {
+      setPersonalBests(
+        recordStorageKeys.map(key => {
+          const record = Number(window.localStorage.getItem(key));
+          return Number.isFinite(record) && record > 0 ? record : 0;
+        }),
+      );
+    } catch {
+      // The arcade remains usable when browser storage is unavailable.
+    }
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -129,6 +149,19 @@ const Home: NextPage = () => {
                   Explore area <ArrowRightIcon className="h-4 w-4" />
                 </span>
               </Link>
+            ))}
+          </div>
+          <div className="landing-records">
+            <div className="landing-records-heading">
+              <span className="landing-kicker">YOUR ARCADE RECORDS</span>
+              <p>Personal best pickups in each area, saved on this device.</p>
+            </div>
+            {areas.map((area, index) => (
+              <div className="landing-record" key={area.number}>
+                <span>{area.name}</span>
+                <strong>{personalBests[index] ?? 0}</strong>
+                <small>best pickups</small>
+              </div>
             ))}
           </div>
         </section>
