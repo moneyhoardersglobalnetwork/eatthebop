@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useCallback, useEffect, useRef } from "react";
 import Link from "next/link";
 import kaboom from "kaboom";
 import { useAccount } from "wagmi";
@@ -72,9 +72,9 @@ const Game = () => {
       return startGame();
     }
     return undefined;
-  }, []);
+  }, [startGame]);
 
-  const startGame = () => {
+  const startGame = useCallback(() => {
     const k = kaboom({
       global: false,
       canvas: canvasRef.current,
@@ -162,7 +162,7 @@ const Game = () => {
       controlDirectionRef.current = null;
       k.quit();
     };
-  };
+  }, []);
 
   return (
     <div className="game-screen">
