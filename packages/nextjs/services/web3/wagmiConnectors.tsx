@@ -11,6 +11,7 @@ import {
 import { configureChains } from "wagmi";
 import * as chains from "wagmi/chains";
 import { alchemyProvider } from "wagmi/providers/alchemy";
+import { jsonRpcProvider } from "wagmi/providers/jsonRpc";
 import { publicProvider } from "wagmi/providers/public";
 import Web3AuthConnectorInstance from "~~/components/scaffold-eth/Web3AuthConnectorInstance";
 import scaffoldConfig from "~~/scaffold.config";
@@ -31,6 +32,15 @@ export const { web3AuthConnectorInstance, web3AuthInstance } = Web3AuthConnector
 export const appChains = configureChains(
   enabledChains,
   [
+    jsonRpcProvider({
+      rpc: chain => {
+        if (chain.id === chains.polygon.id && process.env.NEXT_PUBLIC_POLYGON_RPC_URL) {
+          return { http: process.env.NEXT_PUBLIC_POLYGON_RPC_URL };
+        }
+
+        return null;
+      },
+    }),
     alchemyProvider({
       apiKey: scaffoldConfig.alchemyApiKey,
     }),
