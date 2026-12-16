@@ -9,6 +9,7 @@ const MOVE_SPEED = 150;
 
 const Game2 = () => {
   const canvasRef = useRef(null);
+  const controlDirectionRef = useRef<"left" | "right" | "up" | "down" | null>(null);
 
   const { address } = useAccount();
 
@@ -111,24 +112,31 @@ const Game2 = () => {
 
     const player = k.add([k.sprite("player-down"), k.pos(5, 5), k.area(), k.body(), "player"]);
 
+    const movePlayer = (direction: "left" | "right" | "up" | "down") => {
+      const movement = {
+        left: { sprite: "player-left", x: -MOVE_SPEED, y: 0 },
+        right: { sprite: "player-right", x: MOVE_SPEED, y: 0 },
+        up: { sprite: "player-up", x: 0, y: -MOVE_SPEED },
+        down: { sprite: "player-down", x: 0, y: MOVE_SPEED },
+      }[direction];
+
+      player.use(k.sprite(movement.sprite));
+      player.move(movement.x, movement.y);
+    };
+
+    k.onKeyDown("left", () => movePlayer("left"));
+    k.onKeyDown("right", () => movePlayer("right"));
+    k.onKeyDown("up", () => movePlayer("up"));
+    k.onKeyDown("down", () => movePlayer("down"));
+
+    k.onUpdate(() => {
+      const direction = controlDirectionRef.current;
+      if (direction) movePlayer(direction);
+    });
+
+
     
 
-    k.onKeyDown("left", () => {
-      player.use(k.sprite("player-left"));
-      player.move(-MOVE_SPEED, 0);
-    });
-    k.onKeyDown("right", () => {
-      player.use(k.sprite("player-right"));
-      player.move(MOVE_SPEED, 0);
-    });
-    k.onKeyDown("up", () => {
-      player.use(k.sprite("player-up"));
-      player.move(0, -MOVE_SPEED);
-    });
-    k.onKeyDown("down", () => {
-      player.use(k.sprite("player-down"));
-      player.move(0, MOVE_SPEED);
-    });
 
     player.onCollide("bopbymhgn", bopbymhgn => {
       k.destroy(bopbymhgn);
@@ -171,6 +179,13 @@ const Game2 = () => {
         <div className="game2">
             <canvas ref={canvasRef} height={550} width={800}></canvas>
           </div>
+          
+<div className="game-touch-controls" role="group" aria-label="Touch movement controls">
+  <button type="button" aria-label="Move up" onPointerDown={event => { event.preventDefault(); controlDirectionRef.current = "up"; }} onPointerUp={() => { controlDirectionRef.current = null; }} onPointerLeave={() => { controlDirectionRef.current = null; }} onPointerCancel={() => { controlDirectionRef.current = null; }}>↑</button>
+  <button type="button" aria-label="Move left" onPointerDown={event => { event.preventDefault(); controlDirectionRef.current = "left"; }} onPointerUp={() => { controlDirectionRef.current = null; }} onPointerLeave={() => { controlDirectionRef.current = null; }} onPointerCancel={() => { controlDirectionRef.current = null; }}>←</button>
+  <button type="button" aria-label="Move down" onPointerDown={event => { event.preventDefault(); controlDirectionRef.current = "down"; }} onPointerUp={() => { controlDirectionRef.current = null; }} onPointerLeave={() => { controlDirectionRef.current = null; }} onPointerCancel={() => { controlDirectionRef.current = null; }}>↓</button>
+  <button type="button" aria-label="Move right" onPointerDown={event => { event.preventDefault(); controlDirectionRef.current = "right"; }} onPointerUp={() => { controlDirectionRef.current = null; }} onPointerLeave={() => { controlDirectionRef.current = null; }} onPointerCancel={() => { controlDirectionRef.current = null; }}>→</button>
+</div>
         </div>
       </div>
     </div>
