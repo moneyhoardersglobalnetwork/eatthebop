@@ -77,8 +77,8 @@ const Home: NextPage = () => {
               <span>EAT THE BOP.</span>
             </h1>
             <p className="landing-lede">
-              A crypto-inspired maze adventure. Explore token-filled boards, dodge the hazards, and see how far
-              you can go.
+              A crypto-inspired maze adventure. Explore token-filled boards, dodge the hazards, and see how far you can
+              go.
             </p>
             <div className="landing-actions">
               <Link href="/game" className="landing-primary">
@@ -172,9 +172,9 @@ const Home: NextPage = () => {
             <span className="landing-kicker">A QUICK HEADS-UP</span>
             <h2>Practice first. On-chain is optional.</h2>
             <p>
-              You can explore every maze in free practice without connecting a wallet. Buying lives and
-              submitting on-chain pickups require a connected wallet and network fees. Blockchain rewards are
-              not guaranteed. Only confirm transactions you understand.
+              You can explore every maze in free practice without connecting a wallet. Buying lives and submitting
+              on-chain pickups require a connected wallet and network fees. Blockchain rewards are not guaranteed.
+              Only confirm transactions you understand.
             </p>
           </div>
           <Link href="/game" className="landing-notice-link">
