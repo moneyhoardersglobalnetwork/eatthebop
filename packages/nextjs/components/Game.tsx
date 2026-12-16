@@ -204,7 +204,7 @@ const Game = () => {
 
   return (
     <div className="game-screen">
-     
+
       <h1 className="text-3xl text-center my-5">Find the BOP. Avoid the decoys.</h1>
       <p className="game-mode-note">
         {address && Number(life ?? 0) > 0
