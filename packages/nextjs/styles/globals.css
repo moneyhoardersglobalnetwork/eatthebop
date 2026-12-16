@@ -470,6 +470,41 @@ p {
   text-align: center;
 }
 
+.game-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  width: min(1180px, calc(100% - 32px));
+  margin: 22px auto;
+}
+
+.game-stat {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+  padding: 15px 17px;
+  border: 1px solid rgba(177, 197, 255, 0.16);
+  border-radius: 16px;
+  background: rgba(20, 27, 45, 0.72);
+}
+
+.game-stat span {
+  color: #aab2c8;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.game-stat strong {
+  overflow-wrap: anywhere;
+  color: #f7f8ff;
+  font-size: clamp(1rem, 2vw, 1.45rem);
+  font-weight: 850;
+  line-height: 1.25;
+}
+
 .game-screen > .flex > div:first-child {
   padding: 18px;
   border: 1px solid rgba(177, 197, 255, 0.16);
