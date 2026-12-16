@@ -97,7 +97,6 @@ const Game3 = () => {
     k.loadSprite("bopbymhgn", "assets/bop_logo_40x40.png");
     k.loadSprite("eth", "assets/ethereum.png");
     k.loadSprite("traffic-cone", "assets/traffic-cone.png");
-    
 
     k.addLevel(
       [
