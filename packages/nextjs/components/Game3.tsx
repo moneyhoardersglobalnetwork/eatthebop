@@ -8,7 +8,7 @@ import { notification } from "~~/utils/scaffold-eth";
 const MOVE_SPEED = 150;
 
 const Game3 = () => {
-  const canvasRef = useRef(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const controlDirectionRef = useRef<"left" | "right" | "up" | "down" | null>(null);
 
   const { address } = useAccount();
@@ -40,9 +40,9 @@ const Game3 = () => {
     eventName: "Result",
     listener: (player: any, num: any, isWinner) => {
       console.log(player, num, isWinner);
-      if (isWinner) notification.success(`${num}: You Won`);
-      else if (num === 5) notification.error(`${num}: You Lose Life`);
-      else notification.info(`${num}: Nothing`);
+      if (isWinner) notification.success(`${num}: BOP reward!`);
+      else if (Number(num) < 5) notification.error(`${num}: You lost a life`);
+      else notification.info(`${num}: No reward this time`);
     },
   });
 
@@ -64,10 +64,11 @@ const Game3 = () => {
   });
 
   useEffect(() => {
-    if (life) {
-      startGame();
+    if (life && canvasRef.current) {
+      return startGame();
     }
-  }, [canPlay]);
+    return undefined;
+  }, [life, canPlay]);
 
   const startGame = () => {
     const k = kaboom({
@@ -112,26 +113,32 @@ const Game3 = () => {
 
     const player = k.add([k.sprite("player-down"), k.pos(5, 5), k.area(), k.body(), "player"]);
 
-    const movePlayer = (direction: "left" | "right" | "up" | "down") => {
-      const movement = {
-        left: { sprite: "player-left", x: -MOVE_SPEED, y: 0 },
-        right: { sprite: "player-right", x: MOVE_SPEED, y: 0 },
-        up: { sprite: "player-up", x: 0, y: -MOVE_SPEED },
-        down: { sprite: "player-down", x: 0, y: MOVE_SPEED },
-      }[direction];
-
-      player.use(k.sprite(movement.sprite));
-      player.move(movement.x, movement.y);
-    };
-
-    k.onKeyDown("left", () => movePlayer("left"));
-    k.onKeyDown("right", () => movePlayer("right"));
-    k.onKeyDown("up", () => movePlayer("up"));
-    k.onKeyDown("down", () => movePlayer("down"));
+    let currentDirection: "left" | "right" | "up" | "down" | null = null;
 
     k.onUpdate(() => {
-      const direction = controlDirectionRef.current;
-      if (direction) movePlayer(direction);
+      const direction =
+        controlDirectionRef.current ??
+        (k.isKeyDown("left") ? "left" : k.isKeyDown("right") ? "right" : k.isKeyDown("up") ? "up" : k.isKeyDown("down") ? "down" : null);
+
+      if (!direction) {
+        currentDirection = null;
+        return;
+      }
+
+      const movement = {
+        left: { sprite: "player-left", x: -1, y: 0 },
+        right: { sprite: "player-right", x: 1, y: 0 },
+        up: { sprite: "player-up", x: 0, y: -1 },
+        down: { sprite: "player-down", x: 0, y: 1 },
+      }[direction];
+
+      if (currentDirection !== direction) {
+        player.use(k.sprite(movement.sprite));
+        currentDirection = direction;
+      }
+
+      const distance = MOVE_SPEED * k.dt();
+      player.move(movement.x * distance, movement.y * distance);
     });
 
     
@@ -139,33 +146,41 @@ const Game3 = () => {
 
     player.onCollide("bopbymhgn", bopbymhgn => {
       k.destroy(bopbymhgn);
-      writeAsync();
+      void writeAsync().catch(() => notification.error("The pickup transaction failed. Check your wallet and try again."));
     });
+
+    return () => {
+      controlDirectionRef.current = null;
+      k.quit();
+    };
   };
 
   return (
     <div className="game-screen">
-      <h1 className="text-3xl text-center my-5">Find the real tokens to win 6 or 6000 in BOP rewards</h1>
+      <h1 className="text-3xl text-center my-5">Find the BOP. Avoid the decoys.</h1>
       <p className="text-2xl text-center mt-10">Last Eats = {lastNumber?.toString()}</p>
-      <p className="text-2xl mt-10">Your rewards/wins = {stats?.toString()}</p>
+      <p className="text-2xl mt-10">Your rewards / wins = {stats?.toString()}</p>
       <div className="flex justify-center">
         <div className="mr-5">
-          <p className="text-2xl mt-10">Lifes = {life?.toString()}</p>
+          <p className="text-2xl mt-10">Lives = {life?.toString()}</p>
           <button
+            type="button"
+            disabled={!address}
             className="py-2 px-4 bg-green-500 rounded baseline hover:bg-green-300 disabled:opacity-50"
             onClick={() => payGame()}
           >
             Buy 6 lifes
           </button>
-          <p className="text-white">* Cost 0.01 POL</p>
+          <p className="text-white">* Cost: 0.01 POL for 6 lives</p>
           <p className="text-xl mt-5">Notes</p>
-          <p className="text-white mt-1">*Eating fake tokens can cost you a life</p>
-          <p className="text-white mt-1">*Ctrl-r to reset board</p>
-          <p className="text-white mt-0">*You pay gas fees for every token eaten</p>
-          <p className="text-white mt-0"></p>
+          <p className="text-white mt-1">* Decoy pickups can cost you a life.</p>
+          <p className="text-white mt-1">* Move with arrow keys or the touch pad.</p>
+          <p className="text-white mt-0">* Each pickup triggers a wallet transaction and network gas.</p>
+          <p className="text-white mt-0">* Rewards are not guaranteed. Review every wallet prompt.</p>
+          {!address && <p className="mt-2 text-warning">Connect your wallet to load lives and play.</p>}
           <div className="center">
             <Link
-              href="/example-ui"
+              href="/"
               passHref
               className=" py-2 px-16 mb-1 mt-3 bg-black rounded baseline hover:bg-warning disabled:opacity-50"
             >
