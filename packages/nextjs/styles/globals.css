@@ -482,6 +482,46 @@ p {
   image-rendering: pixelated;
 }
 
+.game-touch-controls {
+  display: none;
+  grid-template-columns: repeat(3, 54px);
+  grid-template-rows: repeat(2, 54px);
+  grid-template-areas:
+    ". up ."
+    "left down right";
+  justify-content: center;
+  gap: 8px;
+  margin: 14px auto 0;
+  touch-action: none;
+  user-select: none;
+}
+
+.game-touch-controls button {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border: 1px solid rgba(177, 197, 255, 0.25);
+  border-radius: 14px;
+  color: #f7f8ff;
+  background: #202c46;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.2);
+  font-size: 1.35rem;
+  font-weight: 800;
+  touch-action: none;
+}
+
+.game-touch-controls button:active {
+  border-color: rgba(198, 243, 107, 0.7);
+  color: #172015;
+  background: #c6f36b;
+}
+
+.game-touch-controls button:nth-child(1) { grid-area: up; }
+.game-touch-controls button:nth-child(2) { grid-area: left; }
+.game-touch-controls button:nth-child(3) { grid-area: down; }
+.game-touch-controls button:nth-child(4) { grid-area: right; }
+
 @media (max-width: 900px) {
   .landing-hero {
     grid-template-columns: minmax(0, 1fr) minmax(230px, 0.8fr);
@@ -580,6 +620,10 @@ p {
   .landing-bottom {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .game-touch-controls {
+    display: grid;
   }
 
   .game-screen > .flex {
