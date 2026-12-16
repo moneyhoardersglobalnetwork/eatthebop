@@ -250,6 +250,55 @@ p {
   gap: 18px;
 }
 
+.landing-records {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.landing-records-heading {
+  align-self: center;
+  padding: 8px 4px;
+}
+
+.landing-records-heading p {
+  margin: 8px 0 0;
+  color: var(--bop-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.landing-record {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+  padding: 15px 17px;
+  border: 1px solid rgba(177, 197, 255, 0.14);
+  border-radius: 16px;
+  background: rgba(20, 27, 45, 0.58);
+}
+
+.landing-record span {
+  overflow-wrap: anywhere;
+  color: #c4cbe0;
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+.landing-record strong {
+  color: var(--bop-lime);
+  font-size: 1.65rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.landing-record small {
+  color: var(--bop-muted);
+  font-size: 0.7rem;
+}
+
 .landing-area-card {
   display: flex;
   min-height: 330px;
@@ -604,6 +653,14 @@ p {
 .game-touch-controls button:nth-child(4) { grid-area: right; }
 
 @media (max-width: 900px) {
+  .landing-records {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .landing-records-heading {
+    grid-column: 1 / -1;
+  }
+
   .game-stats-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -663,6 +720,14 @@ p {
 
   .landing-area-grid {
     grid-template-columns: 1fr;
+  }
+
+  .landing-records {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-records-heading {
+    grid-column: auto;
   }
 
   .landing-area-card {
