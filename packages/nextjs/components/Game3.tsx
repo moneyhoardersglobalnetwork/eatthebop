@@ -68,7 +68,7 @@ const Game3 = () => {
     const k = kaboom({
       global: false,
       canvas: canvasRef.current,
-      background: [200, 200, 450],
+      background: [200, 200, 240],
     });
 
     k.loadSprite("player-down", "assets/player-down.png");
