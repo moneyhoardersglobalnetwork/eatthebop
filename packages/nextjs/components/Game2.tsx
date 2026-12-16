@@ -7,11 +7,15 @@ import { useScaffoldContractRead, useScaffoldContractWrite, useScaffoldEventSubs
 import { notification } from "~~/utils/scaffold-eth";
 
 const MOVE_SPEED = 150;
+const BEST_RUN_STORAGE_KEY = "eat-the-bop-area-2-best";
 
 const Game2 = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const controlDirectionRef = useRef<"left" | "right" | "up" | "down" | null>(null);
   const [pickupsFound, setPickupsFound] = useState(0);
+  const [bestRun, setBestRun] = useState(0);
+  const pickupsFoundRef = useRef(0);
+  const bestRunRef = useRef(0);
   const practiceNoticeShownRef = useRef(false);
 
   const { address } = useAccount();
@@ -66,6 +70,18 @@ const Game2 = () => {
   useEffect(() => {
     gameplayRef.current = { address, hasLives: Boolean(life && Number(life) > 0), writeAsync };
   }, [address, life, writeAsync]);
+
+  useEffect(() => {
+    try {
+      const savedBest = Number(window.localStorage.getItem(BEST_RUN_STORAGE_KEY));
+      if (Number.isFinite(savedBest) && savedBest > 0) {
+        bestRunRef.current = savedBest;
+        setBestRun(savedBest);
+      }
+    } catch {
+      // The game remains playable when browser storage is unavailable.
+    }
+  }, []);
 
   const startGame = useCallback(() => {
     const k = kaboom({
@@ -154,7 +170,19 @@ const Game2 = () => {
       k.destroy(bopbymhgn);
       const { address: activeAddress, hasLives, writeAsync: submitPickup } = gameplayRef.current;
 
-      setPickupsFound(total => total + 1);
+      const nextPickupsFound = pickupsFoundRef.current + 1;
+      pickupsFoundRef.current = nextPickupsFound;
+      setPickupsFound(nextPickupsFound);
+
+      if (nextPickupsFound > bestRunRef.current) {
+        bestRunRef.current = nextPickupsFound;
+        setBestRun(nextPickupsFound);
+        try {
+          window.localStorage.setItem(BEST_RUN_STORAGE_KEY, String(nextPickupsFound));
+        } catch {
+          // The session counter still works if browser storage is unavailable.
+        }
+      }
 
       if (activeAddress && hasLives) {
         void submitPickup().catch(() => notification.error("The pickup transaction failed. Check your wallet and try again."));
@@ -201,6 +229,10 @@ const Game2 = () => {
         <div className="game-stat">
           <span>Pickups found this run</span>
           <strong>{pickupsFound}</strong>
+        </div>
+        <div className="game-stat">
+          <span>Personal best</span>
+          <strong>{bestRun}</strong>
         </div>
       </div>
       <div className="flex justify-center">
