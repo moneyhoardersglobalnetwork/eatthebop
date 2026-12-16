@@ -58,12 +58,18 @@ const Game2 = () => {
     },
   });
 
+  const gameplayRef = useRef({ address, hasLives: Boolean(life && Number(life) > 0), writeAsync });
+
   useEffect(() => {
-    if (address && canvasRef.current) {
+    gameplayRef.current = { address, hasLives: Boolean(life && Number(life) > 0), writeAsync };
+  }, [address, life, writeAsync]);
+
+  useEffect(() => {
+    if (canvasRef.current) {
       return startGame();
     }
     return undefined;
-  }, [address]);
+  }, []);
 
   const startGame = () => {
     const k = kaboom({
@@ -142,7 +148,13 @@ const Game2 = () => {
 
     player.onCollide("bopbymhgn", bopbymhgn => {
       k.destroy(bopbymhgn);
-      void writeAsync().catch(() => notification.error("The pickup transaction failed. Check your wallet and try again."));
+      const { address: activeAddress, hasLives, writeAsync: submitPickup } = gameplayRef.current;
+
+      if (activeAddress && hasLives) {
+        void submitPickup().catch(() => notification.error("The pickup transaction failed. Check your wallet and try again."));
+      } else {
+        notification.info("Practice pickup! Connect a wallet and get lives to enable on-chain play.");
+      }
     });
 
     return () => {
@@ -154,6 +166,11 @@ const Game2 = () => {
   return (
     <div className="game-screen">
       <h1 className="text-3xl text-center my-5">Find the BOP. Avoid the decoys.</h1>
+      <p className="game-mode-note">
+        {address && Number(life ?? 0) > 0
+          ? "ON-CHAIN PLAY · Wallet confirmations and network gas apply."
+          : "FREE PRACTICE · Explore the maze without wallet transactions."}
+      </p>
       <p className="text-2xl text-center mt-10">Last Eats = {lastNumber?.toString()}</p>
       <p className="text-2xl mt-10">Your rewards / wins = {stats?.toString()}</p>
       <div className="flex justify-center">
@@ -171,9 +188,9 @@ const Game2 = () => {
           <p className="text-xl mt-5">Notes</p>
           <p className="text-white mt-1">* Decoy pickups can cost you a life.</p>
           <p className="text-white mt-1">* Move with arrow keys or the touch pad.</p>
-          <p className="text-white mt-0">* Each pickup triggers a wallet transaction and network gas.</p>
-          <p className="text-white mt-0">* Rewards are not guaranteed. Review every wallet prompt.</p>
-          {!address && <p className="mt-2 text-warning">Connect your wallet to load lives and play.</p>}
+          <p className="text-white mt-0">* On-chain pickups trigger a wallet transaction and network gas.</p>
+          <p className="text-white mt-0">* Practice is free. On-chain rewards are not guaranteed.</p>
+          {!address && <p className="mt-2 text-warning">Connect a wallet when you're ready to try on-chain play.</p>}
           <div className="center">
             <Link
               href="/game3"
