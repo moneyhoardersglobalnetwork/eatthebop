@@ -190,7 +190,7 @@ const Game3 = () => {
           <strong>{stats?.[1]?.toString() ?? "0"}</strong>
         </div>
         <div className="game-stat">
-          <span>Pickups this run</span>
+          <span>Pickups found this run</span>
           <strong>{pickupsFound}</strong>
         </div>
       </div>
