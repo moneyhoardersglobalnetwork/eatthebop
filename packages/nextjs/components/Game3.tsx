@@ -251,7 +251,7 @@ const Game3 = () => {
           <p className="text-white mt-1">* Move with arrow keys, WASD, or the touch pad.</p>
           <p className="text-white mt-0">* On-chain pickups trigger a wallet transaction and network gas.</p>
           <p className="text-white mt-0">* Practice is free. On-chain rewards are not guaranteed.</p>
-          {!address && <p className="mt-2 text-warning">Connect a wallet when you're ready to try on-chain play.</p>}
+          {!address && <p className="mt-2 text-warning">Connect a wallet when you are ready to try on-chain play.</p>}
           <div className="center">
             <Link
               href="/"
