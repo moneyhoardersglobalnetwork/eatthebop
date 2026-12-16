@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import type { NextPage } from "next";
 import { useAccount } from "wagmi";
 import { ArrowRightIcon, BoltIcon, MapIcon, ShieldCheckIcon, TrophyIcon } from "@heroicons/react/24/outline";
@@ -92,7 +93,7 @@ const Home: NextPage = () => {
           </div>
           <div className="landing-hero-art" aria-label="Eat The BOP game artwork">
             <div className="landing-art-glow" />
-            <img src="/assets/eatthebop.png" alt="Eat The BOP arcade artwork" />
+            <Image src="/assets/eatthebop.png" alt="Eat The BOP arcade artwork" width={420} height={360} priority />
             <div className="landing-art-stamp">
               <span>MHGN</span>
               <strong>PLAY</strong>
@@ -118,7 +119,7 @@ const Home: NextPage = () => {
                   <span className="landing-area-status">{area.status}</span>
                 </div>
                 <div className="landing-area-art">
-                  <img src={area.image} alt="" />
+                  <Image src={area.image} alt="" width={115} height={105} />
                 </div>
                 <h3>{area.name}</h3>
                 <p>{area.description}</p>
