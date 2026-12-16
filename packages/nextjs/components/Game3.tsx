@@ -67,7 +67,7 @@ const Game3 = () => {
   const startGame = useCallback(() => {
     const k = kaboom({
       global: false,
-      canvas: canvasRef.current,
+      canvas: canvasRef.current ?? undefined,
       background: [200, 200, 240],
     });
 
