@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { NextPage } from "next";
@@ -47,7 +47,7 @@ const areas = [
 const Home: NextPage = () => {
   const setUserInfo = useGlobalState(state => state.setUserInfo);
   const { connector } = useAccount();
-  const [personalBests, setPersonalBests] = React.useState<number[]>([0, 0, 0]);
+  const [personalBests, setPersonalBests] = useState<number[]>([0, 0, 0]);
 
   useEffect(() => {
     try {
