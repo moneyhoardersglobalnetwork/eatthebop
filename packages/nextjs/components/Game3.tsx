@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { formatUnits } from "viem";
 import Link from "next/link";
 import kaboom from "kaboom";
+import { formatUnits } from "viem";
 import { useAccount } from "wagmi";
 import { useScaffoldContractRead, useScaffoldContractWrite, useScaffoldEventSubscriber } from "~~/hooks/scaffold-eth";
 import { notification } from "~~/utils/scaffold-eth";
@@ -129,17 +129,14 @@ const Game3 = () => {
     let currentDirection: "left" | "right" | "up" | "down" | null = null;
 
     k.onUpdate(() => {
-      const direction =
-        controlDirectionRef.current ??
-        (k.isKeyDown("left") || k.isKeyDown("a")
-          ? "left"
-          : k.isKeyDown("right") || k.isKeyDown("d")
-            ? "right"
-            : k.isKeyDown("up") || k.isKeyDown("w")
-              ? "up"
-              : k.isKeyDown("down") || k.isKeyDown("s")
-                ? "down"
-                : null);
+      let direction = controlDirectionRef.current;
+
+      if (!direction) {
+        if (k.isKeyDown("left") || k.isKeyDown("a")) direction = "left";
+        else if (k.isKeyDown("right") || k.isKeyDown("d")) direction = "right";
+        else if (k.isKeyDown("up") || k.isKeyDown("w")) direction = "up";
+        else if (k.isKeyDown("down") || k.isKeyDown("s")) direction = "down";
+      }
 
       if (!direction) {
         currentDirection = null;
@@ -162,9 +159,6 @@ const Game3 = () => {
       player.move(movement.x * distance, movement.y * distance);
     });
 
-    
-
-
     player.onCollide("bopbymhgn", bopbymhgn => {
       k.destroy(bopbymhgn);
       const { address: activeAddress, hasLives, writeAsync: submitPickup } = gameplayRef.current;
@@ -184,10 +178,14 @@ const Game3 = () => {
       }
 
       if (activeAddress && hasLives) {
-        void submitPickup().catch(() => notification.error("The pickup transaction failed. Check your wallet and try again."));
+        void submitPickup().catch(() =>
+          notification.error("The pickup transaction failed. Check your wallet and try again."),
+        );
       } else if (!practiceNoticeShownRef.current) {
         practiceNoticeShownRef.current = true;
-        notification.info("Practice pickup collected! Connect a wallet and get lives if you want to try on-chain play.");
+        notification.info(
+          "Practice pickup collected! Connect a wallet and get lives if you want to try on-chain play.",
+        );
       }
     });
 
@@ -241,7 +239,11 @@ const Game3 = () => {
             type="button"
             disabled={!address}
             className="py-2 px-4 bg-green-500 rounded baseline hover:bg-green-300 disabled:opacity-50"
-            onClick={() => void payGame().catch(() => notification.error("The life purchase failed. Check the reward pool, wallet, and network."))}
+            onClick={() =>
+              void payGame().catch(() =>
+                notification.error("The life purchase failed. Check the reward pool, wallet, and network."),
+              )
+            }
           >
             Buy 6 lives
           </button>
@@ -266,13 +268,84 @@ const Game3 = () => {
           <div className="game3">
             <canvas ref={canvasRef} height={550} width={800}></canvas>
           </div>
-          
-<div className="game-touch-controls" role="group" aria-label="Touch movement controls">
-  <button type="button" aria-label="Move up" onPointerDown={event => { event.preventDefault(); controlDirectionRef.current = "up"; }} onPointerUp={() => { controlDirectionRef.current = null; }} onPointerLeave={() => { controlDirectionRef.current = null; }} onPointerCancel={() => { controlDirectionRef.current = null; }}>↑</button>
-  <button type="button" aria-label="Move left" onPointerDown={event => { event.preventDefault(); controlDirectionRef.current = "left"; }} onPointerUp={() => { controlDirectionRef.current = null; }} onPointerLeave={() => { controlDirectionRef.current = null; }} onPointerCancel={() => { controlDirectionRef.current = null; }}>←</button>
-  <button type="button" aria-label="Move down" onPointerDown={event => { event.preventDefault(); controlDirectionRef.current = "down"; }} onPointerUp={() => { controlDirectionRef.current = null; }} onPointerLeave={() => { controlDirectionRef.current = null; }} onPointerCancel={() => { controlDirectionRef.current = null; }}>↓</button>
-  <button type="button" aria-label="Move right" onPointerDown={event => { event.preventDefault(); controlDirectionRef.current = "right"; }} onPointerUp={() => { controlDirectionRef.current = null; }} onPointerLeave={() => { controlDirectionRef.current = null; }} onPointerCancel={() => { controlDirectionRef.current = null; }}>→</button>
-</div>
+          <div className="game-touch-controls" role="group" aria-label="Touch movement controls">
+            <button
+              type="button"
+              aria-label="Move up"
+              onPointerDown={event => {
+                event.preventDefault();
+                controlDirectionRef.current = "up";
+              }}
+              onPointerUp={() => {
+                controlDirectionRef.current = null;
+              }}
+              onPointerLeave={() => {
+                controlDirectionRef.current = null;
+              }}
+              onPointerCancel={() => {
+                controlDirectionRef.current = null;
+              }}
+            >
+              ↑
+            </button>
+            <button
+              type="button"
+              aria-label="Move left"
+              onPointerDown={event => {
+                event.preventDefault();
+                controlDirectionRef.current = "left";
+              }}
+              onPointerUp={() => {
+                controlDirectionRef.current = null;
+              }}
+              onPointerLeave={() => {
+                controlDirectionRef.current = null;
+              }}
+              onPointerCancel={() => {
+                controlDirectionRef.current = null;
+              }}
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              aria-label="Move down"
+              onPointerDown={event => {
+                event.preventDefault();
+                controlDirectionRef.current = "down";
+              }}
+              onPointerUp={() => {
+                controlDirectionRef.current = null;
+              }}
+              onPointerLeave={() => {
+                controlDirectionRef.current = null;
+              }}
+              onPointerCancel={() => {
+                controlDirectionRef.current = null;
+              }}
+            >
+              ↓
+            </button>
+            <button
+              type="button"
+              aria-label="Move right"
+              onPointerDown={event => {
+                event.preventDefault();
+                controlDirectionRef.current = "right";
+              }}
+              onPointerUp={() => {
+                controlDirectionRef.current = null;
+              }}
+              onPointerLeave={() => {
+                controlDirectionRef.current = null;
+              }}
+              onPointerCancel={() => {
+                controlDirectionRef.current = null;
+              }}
+            >
+              →
+            </button>
+          </div>
         </div>
       </div>
     </div>
