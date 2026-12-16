@@ -1,4 +1,5 @@
-import React, { useCallback, useEffect, useRef } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { formatUnits } from "viem";
 import Link from "next/link";
 import kaboom from "kaboom";
 import { useAccount } from "wagmi";
@@ -12,6 +13,8 @@ const MOVE_SPEED = 150;
 const Game = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const controlDirectionRef = useRef<"left" | "right" | "up" | "down" | null>(null);
+  const [pickupsFound, setPickupsFound] = useState(0);
+  const practiceNoticeShownRef = useRef(false);
 
   const { address } = useAccount();
 
@@ -144,10 +147,13 @@ const Game = () => {
       k.destroy(bopbymhgn);
       const { address: activeAddress, hasLives, writeAsync: submitPickup } = gameplayRef.current;
 
+      setPickupsFound(total => total + 1);
+
       if (activeAddress && hasLives) {
         void submitPickup().catch(() => notification.error("The pickup transaction failed. Check your wallet and try again."));
-      } else {
-        notification.info("Practice pickup! Connect a wallet and get lives to enable on-chain play.");
+      } else if (!practiceNoticeShownRef.current) {
+        practiceNoticeShownRef.current = true;
+        notification.info("Practice pickup collected! Connect a wallet and get lives if you want to try on-chain play.");
       }
     });
 
@@ -173,8 +179,24 @@ const Game = () => {
           ? "ON-CHAIN PLAY · Wallet confirmations and network gas apply."
           : "FREE PRACTICE · Explore the maze without wallet transactions."}
       </p>
-      <p className="text-2xl text-center mt-10">Last Eats = {lastNumber?.toString()}</p>
-      <p className="text-2xl mt-10">Your rewards / wins = {stats?.toString()}</p>
+      <div className="game-stats-grid" aria-label="Game statistics">
+        <div className="game-stat">
+          <span>Latest roll</span>
+          <strong>{lastNumber?.[lastNumber.length - 1]?.toString() ?? "—"}</strong>
+        </div>
+        <div className="game-stat">
+          <span>BOP earned</span>
+          <strong>{formatUnits(stats?.[0] ?? 0n, 18)} BOP</strong>
+        </div>
+        <div className="game-stat">
+          <span>Win points</span>
+          <strong>{stats?.[1]?.toString() ?? "0"}</strong>
+        </div>
+        <div className="game-stat">
+          <span>Pickups this run</span>
+          <strong>{pickupsFound}</strong>
+        </div>
+      </div>
       <div className="flex justify-center">
         <div className="mr-5">
           <p className="text-2xl mt-10">Lives = {life?.toString()}</p>
@@ -182,10 +204,10 @@ const Game = () => {
             type="button"
             disabled={!address}
             className="py-2 px-4 bg-green-500 rounded baseline hover:bg-green-300 disabled:opacity-50"
-            onClick={() => payGame()
+            onClick={() => void payGame().catch(() => notification.error("The life purchase failed. Check the reward pool, wallet, and network."))
             }
           >
-            Buy 6 lifes
+            Buy 6 lives
           </button>
           <p className="text-white">* Cost: 0.01 POL for 6 lives</p>
           <p className="text-xl mt-5">Notes</p>
