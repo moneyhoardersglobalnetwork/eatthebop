@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import type { NextPage } from "next";
 import { useAccount } from "wagmi";
 import { ArrowRightIcon, BoltIcon, MapIcon, ShieldCheckIcon, TrophyIcon } from "@heroicons/react/24/outline";
@@ -69,7 +69,9 @@ const Home: NextPage = () => {
       <div className="landing-shell">
         <section className="landing-hero">
           <div className="landing-hero-copy">
-            <span className="landing-kicker">MHGN HOARDER LABS <span>•</span> ARCADE</span>
+            <span className="landing-kicker">
+              MHGN HOARDER LABS <span>•</span> ARCADE
+            </span>
             <h1>
               FIND THE REAL.
               <span>EAT THE BOP.</span>
@@ -139,19 +141,25 @@ const Home: NextPage = () => {
           </div>
           <div className="landing-steps">
             <article className="landing-step">
-              <span className="landing-step-icon"><MapIcon className="h-6 w-6" /></span>
+              <span className="landing-step-icon">
+                <MapIcon className="h-6 w-6" />
+              </span>
               <span className="landing-step-number">01 / CHOOSE</span>
               <h3>Pick an area</h3>
               <p>Each area has its own token theme and board layout.</p>
             </article>
             <article className="landing-step">
-              <span className="landing-step-icon"><BoltIcon className="h-6 w-6" /></span>
+              <span className="landing-step-icon">
+                <BoltIcon className="h-6 w-6" />
+              </span>
               <span className="landing-step-number">02 / EXPLORE</span>
               <h3>Navigate the maze</h3>
               <p>Use arrow keys, WASD, or the on-screen pad to explore the maze and find pickups.</p>
             </article>
             <article className="landing-step">
-              <span className="landing-step-icon"><TrophyIcon className="h-6 w-6" /></span>
+              <span className="landing-step-icon">
+                <TrophyIcon className="h-6 w-6" />
+              </span>
               <span className="landing-step-number">03 / PLAY SMART</span>
               <h3>Know the risks</h3>
               <p>Some pickups are decoys. Read the game rules and transaction prompts before playing.</p>
@@ -164,9 +172,9 @@ const Home: NextPage = () => {
             <span className="landing-kicker">A QUICK HEADS-UP</span>
             <h2>Practice first. On-chain is optional.</h2>
             <p>
-              The current game uses a connected wallet for lives and game actions. Transactions can require POL
-              for network fees, and blockchain rewards are not guaranteed. Only confirm transactions you
-              understand.
+              You can explore every maze in free practice without connecting a wallet. Buying lives and
+              submitting on-chain pickups require a connected wallet and network fees. Blockchain rewards are
+              not guaranteed. Only confirm transactions you understand.
             </p>
           </div>
           <Link href="/game" className="landing-notice-link">
@@ -175,7 +183,9 @@ const Home: NextPage = () => {
         </section>
 
         <footer className="landing-bottom">
-          <span> EAT THE BOP <span> / </span> AN MHGN HOARDER LABS EXPERIENCE</span>
+          <span>
+            EAT THE BOP <span>/</span> AN MHGN HOARDER LABS EXPERIENCE
+          </span>
           <a href="https://github.com/moneyhoardersglobalnetwork/eatthebop" target="_blank" rel="noreferrer">
             View the project on GitHub
           </a>
