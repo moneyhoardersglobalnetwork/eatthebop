@@ -80,7 +80,7 @@ const Home: NextPage = () => {
             </p>
             <div className="landing-actions">
               <Link href="/game" className="landing-primary">
-                Enter the game <ArrowRightIcon className="h-5 w-5" />
+                Play free <ArrowRightIcon className="h-5 w-5" />
               </Link>
               <a href="#areas" className="landing-secondary">
                 Explore areas
@@ -88,7 +88,7 @@ const Home: NextPage = () => {
             </div>
             <p className="landing-wallet-note">
               <ShieldCheckIcon className="h-4 w-4" />
-              Wallet connection is used for the current on-chain game features.
+              Free practice is open to everyone. A wallet is only needed for on-chain play.
             </p>
           </div>
           <div className="landing-hero-art" aria-label="Eat The BOP game artwork">
@@ -148,7 +148,7 @@ const Home: NextPage = () => {
               <span className="landing-step-icon"><BoltIcon className="h-6 w-6" /></span>
               <span className="landing-step-number">02 / EXPLORE</span>
               <h3>Navigate the maze</h3>
-              <p>Use the arrow keys to move around obstacles and find tokens.</p>
+              <p>Use the arrow keys or on-screen pad to explore the maze and find pickups.</p>
             </article>
             <article className="landing-step">
               <span className="landing-step-icon"><TrophyIcon className="h-6 w-6" /></span>
@@ -162,7 +162,7 @@ const Home: NextPage = () => {
         <section className="landing-notice">
           <div>
             <span className="landing-kicker">A QUICK HEADS-UP</span>
-            <h2>Arcade first. On-chain when you play.</h2>
+            <h2>Practice first. On-chain is optional.</h2>
             <p>
               The current game uses a connected wallet for lives and game actions. Transactions can require POL
               for network fees, and blockchain rewards are not guaranteed. Only confirm transactions you
