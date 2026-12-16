@@ -226,7 +226,7 @@ const Game3 = () => {
               passHref
               className=" py-2 px-16 mb-1 mt-3 bg-black rounded baseline hover:bg-warning disabled:opacity-50"
             >
-              Next Area
+              Back to Arcade
             </Link>
           </div>
         </div>
