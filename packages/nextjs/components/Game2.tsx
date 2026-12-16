@@ -30,11 +30,6 @@ const Game2 = () => {
     functionName: "getNums",
   });
 
-  const { data: canPlay } = useScaffoldContractRead({
-    contractName: "EatTheBop",
-    functionName: "canPlay",
-  });
-
   useScaffoldEventSubscriber({
     contractName: "EatTheBop",
     eventName: "Result",
@@ -64,11 +59,11 @@ const Game2 = () => {
   });
 
   useEffect(() => {
-    if (life && canvasRef.current) {
+    if (address && canvasRef.current) {
       return startGame();
     }
     return undefined;
-  }, [life, canPlay]);
+  }, [address]);
 
   const startGame = () => {
     const k = kaboom({
