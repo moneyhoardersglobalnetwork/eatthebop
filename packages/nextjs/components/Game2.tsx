@@ -115,7 +115,15 @@ const Game2 = () => {
     k.onUpdate(() => {
       const direction =
         controlDirectionRef.current ??
-        (k.isKeyDown("left") ? "left" : k.isKeyDown("right") ? "right" : k.isKeyDown("up") ? "up" : k.isKeyDown("down") ? "down" : null);
+        (k.isKeyDown("left") || k.isKeyDown("a")
+          ? "left"
+          : k.isKeyDown("right") || k.isKeyDown("d")
+            ? "right"
+            : k.isKeyDown("up") || k.isKeyDown("w")
+              ? "up"
+              : k.isKeyDown("down") || k.isKeyDown("s")
+                ? "down"
+                : null);
 
       if (!direction) {
         currentDirection = null;
@@ -209,7 +217,7 @@ const Game2 = () => {
           <p className="text-white">* Cost: 0.01 POL for 6 lives</p>
           <p className="text-xl mt-5">Notes</p>
           <p className="text-white mt-1">* Decoy pickups can cost you a life.</p>
-          <p className="text-white mt-1">* Move with arrow keys or the touch pad.</p>
+          <p className="text-white mt-1">* Move with arrow keys, WASD, or the touch pad.</p>
           <p className="text-white mt-0">* On-chain pickups trigger a wallet transaction and network gas.</p>
           <p className="text-white mt-0">* Practice is free. On-chain rewards are not guaranteed.</p>
           {!address && <p className="mt-2 text-warning">Connect a wallet when you're ready to try on-chain play.</p>}
