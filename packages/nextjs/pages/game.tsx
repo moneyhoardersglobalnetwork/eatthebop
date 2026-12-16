@@ -21,9 +21,11 @@ const GameMain: NextPage = () => {
       </div>
       <div className="text-center mt-8 bg-secondary p-10">
         <h1 className="text-4xl my-0">BOP Kingdom</h1>
-        <p className="text-neutral">Explore the next maze when you are ready. Find more token-themed boards in the MHGN arcade.</p>
+        <p className="text-neutral">
+          Explore the next maze when you are ready. Find more token-themed boards in the MHGN arcade.
+        </p>
       </div>
-      </div>
+    </div>
   );
 };
 
