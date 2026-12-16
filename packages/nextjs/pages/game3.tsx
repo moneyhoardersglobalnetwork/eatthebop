@@ -21,9 +21,11 @@ const GameArea3: NextPage = () => {
       </div>
       <div className="text-center mt-8 bg-secondary p-10">
         <h1 className="text-4xl my-0">Ethereum City</h1>
-        <p className="text-neutral">You have reached the final area in this arcade run. Return to the arcade to choose another route.</p>
+        <p className="text-neutral">
+          You have reached the final area in this arcade run. Return to the arcade to choose another route.
+        </p>
       </div>
-      </div>
+    </div>
   );
 };
 
