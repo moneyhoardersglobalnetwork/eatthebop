@@ -97,7 +97,6 @@ const Game2 = () => {
     k.loadSprite("bopbymhgn", "assets/bop_logo_40x40.png");
     k.loadSprite("btc", "assets/bitcoin-logo.png");
     k.loadSprite("roadblock", "assets/roadblock.png");
-    
 
     k.addLevel(
       [
@@ -158,10 +157,6 @@ const Game2 = () => {
       const distance = MOVE_SPEED * k.dt();
       player.move(movement.x * distance, movement.y * distance);
     });
-
-
-    
-
 
     player.onCollide("bopbymhgn", bopbymhgn => {
       k.destroy(bopbymhgn);
