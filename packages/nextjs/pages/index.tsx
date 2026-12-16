@@ -2,90 +2,183 @@ import { useEffect } from "react";
 import Link from "next/link";
 import type { NextPage } from "next";
 import { useAccount } from "wagmi";
-import { BugAntIcon, MagnifyingGlassIcon, SparklesIcon } from "@heroicons/react/24/outline";
+import { ArrowRightIcon, BoltIcon, MapIcon, ShieldCheckIcon, TrophyIcon } from "@heroicons/react/24/outline";
 import { MetaHeader } from "~~/components/MetaHeader";
 import { useGlobalState } from "~~/services/store/store";
 import { web3AuthInstance } from "~~/services/web3/wagmiConnectors";
+
+const areas = [
+  {
+    number: "01",
+    name: "BOP Kingdom",
+    description: "Start your hunt. Learn the board, spot the tokens, and watch out for decoys.",
+    href: "/game",
+    image: "/assets/bop_logo_40x40.png",
+    className: "area-card-bop",
+    status: "START HERE",
+  },
+  {
+    number: "02",
+    name: "Bitcoin Territory",
+    description: "Take your skills into a new maze with Bitcoin-themed pickups and hazards.",
+    href: "/game2",
+    image: "/assets/bitcoin-logo.png",
+    className: "area-card-bitcoin",
+    status: "AREA 2",
+  },
+  {
+    number: "03",
+    name: "Ethereum City",
+    description: "Explore another board and keep pushing through the arcade adventure.",
+    href: "/game3",
+    image: "/assets/ethereum.png",
+    className: "area-card-ethereum",
+    status: "AREA 3",
+  },
+];
 
 const Home: NextPage = () => {
   const setUserInfo = useGlobalState(state => state.setUserInfo);
   const { connector } = useAccount();
 
   useEffect(() => {
+    let active = true;
+
     const getUserInfo = async () => {
       try {
         if (web3AuthInstance) {
           const userInfo = await web3AuthInstance.getUserInfo();
-          console.log(userInfo);
-          setUserInfo(userInfo);
+          if (active) setUserInfo(userInfo);
         }
       } catch (error) {
-        console.error(error);
+        console.error("Unable to load Web3Auth profile information:", error);
       }
     };
+
     getUserInfo();
-  }, [connector]);
+
+    return () => {
+      active = false;
+    };
+  }, [connector, setUserInfo]);
 
   return (
     <>
       <MetaHeader />
-      <div className="flex items-center flex-col flex-grow pt-10">
-        <div className="px-5">
-          <h1 className="text-center mb-8">
-          <img alt="Scratchcard" className="cursor-pointer" width={400} height={400} src="/assets/eatthebop.png" />
-          <img alt="Scratchcard" className="cursor-pointer" width={400} height={400} src="/assets/index_img.jpeg" />
-            <span className="block text-4xl font-bold">Eat The BOP</span>
-          </h1>
-          <p className="text-center text-lg"><div>Gameplay:</div>
-          The game board is scattered with tokens like
-          <div>BOP, POL, BTC, etc.</div>
-          <div>Some tokens are real and some are fake</div>Find the real tokens to win rewards
-          <div className="center">
-            <Link
-              href="/game"
-              passHref
-              className=" py-2 px-16 mb-1 mt-3 bg-green-500 rounded baseline hover:bg-green-300 disabled:opacity-50"
-            >
-              Play
-            </Link>
+      <div className="landing-shell">
+        <section className="landing-hero">
+          <div className="landing-hero-copy">
+            <span className="landing-kicker">MHGN HOARDER LABS <span>•</span> ARCADE</span>
+            <h1>
+              FIND THE REAL.
+              <span>EAT THE BOP.</span>
+            </h1>
+            <p className="landing-lede">
+              A crypto-inspired maze adventure. Explore token-filled boards, dodge the hazards, and see how far
+              you can go.
+            </p>
+            <div className="landing-actions">
+              <Link href="/game" className="landing-primary">
+                Enter the game <ArrowRightIcon className="h-5 w-5" />
+              </Link>
+              <a href="#areas" className="landing-secondary">
+                Explore areas
+              </a>
+            </div>
+            <p className="landing-wallet-note">
+              <ShieldCheckIcon className="h-4 w-4" />
+              Wallet connection is used for the current on-chain game features.
+            </p>
           </div>
-          </p>
-        </div>
+          <div className="landing-hero-art" aria-label="Eat The BOP game artwork">
+            <div className="landing-art-glow" />
+            <img src="/assets/eatthebop.png" alt="Eat The BOP arcade artwork" />
+            <div className="landing-art-stamp">
+              <span>MHGN</span>
+              <strong>PLAY</strong>
+              <span>• EXPLORE •</span>
+            </div>
+          </div>
+        </section>
 
-        <div className="flex-grow bg-base-300 w-full mt-16 px-8 py-12">
-          <div className="flex justify-center items-center gap-12 flex-col sm:flex-row">
-            <div className="flex flex-col bg-base-100 px-10 py-10 text-center items-center max-w-xs rounded-3xl">
-              <BugAntIcon className="h-8 w-8 fill-secondary" />
-              <p>
-                Advanced Interaction{" "}
-                <Link href="/debug" passHref className="link">
-                  Debug Contracts
-                </Link>{" "}
-                tab.
-              </p>
+        <section className="landing-section" id="areas">
+          <div className="landing-section-heading">
+            <div>
+              <span className="landing-kicker">CHOOSE YOUR ROUTE</span>
+              <h2>Three areas. One big hunt.</h2>
             </div>
-            <div className="flex flex-col bg-base-100 px-10 py-10 text-center items-center max-w-xs rounded-3xl">
-              <SparklesIcon className="h-8 w-8 fill-secondary" />
-              <p>
-                Got BOP{" "}
-                <Link href="/example-ui" passHref className="link">
-                  The BOP Faucet
-                </Link>{" "}
-                drips free tokens.
-              </p>
-            </div>
-            <div className="flex flex-col bg-base-100 px-10 py-10 text-center items-center max-w-xs rounded-3xl">
-              <MagnifyingGlassIcon className="h-8 w-8 fill-secondary" />
-              <p>
-                Explore your local transactions with the{" "}
-                <Link href="/blockexplorer" passHref className="link">
-                  Block Explorer
-                </Link>{" "}
-                tab.
-              </p>
-            </div>
+            <p>Pick a board and start exploring the MHGN arcade.</p>
           </div>
-        </div>
+
+          <div className="landing-area-grid">
+            {areas.map(area => (
+              <Link href={area.href} className={`landing-area-card ${area.className}`} key={area.number}>
+                <div className="landing-area-topline">
+                  <span>AREA {area.number}</span>
+                  <span className="landing-area-status">{area.status}</span>
+                </div>
+                <div className="landing-area-art">
+                  <img src={area.image} alt="" />
+                </div>
+                <h3>{area.name}</h3>
+                <p>{area.description}</p>
+                <span className="landing-area-link">
+                  Explore area <ArrowRightIcon className="h-4 w-4" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="landing-howto">
+          <div className="landing-howto-heading">
+            <span className="landing-kicker">NEW TO THE GAME?</span>
+            <h2>Easy to start. Tricky to master.</h2>
+            <p>Here is the basic loop before you jump into the maze.</p>
+          </div>
+          <div className="landing-steps">
+            <article className="landing-step">
+              <span className="landing-step-icon"><MapIcon className="h-6 w-6" /></span>
+              <span className="landing-step-number">01 / CHOOSE</span>
+              <h3>Pick an area</h3>
+              <p>Each area has its own token theme and board layout.</p>
+            </article>
+            <article className="landing-step">
+              <span className="landing-step-icon"><BoltIcon className="h-6 w-6" /></span>
+              <span className="landing-step-number">02 / EXPLORE</span>
+              <h3>Navigate the maze</h3>
+              <p>Use the arrow keys to move around obstacles and find tokens.</p>
+            </article>
+            <article className="landing-step">
+              <span className="landing-step-icon"><TrophyIcon className="h-6 w-6" /></span>
+              <span className="landing-step-number">03 / PLAY SMART</span>
+              <h3>Know the risks</h3>
+              <p>Some pickups are decoys. Read the game rules and transaction prompts before playing.</p>
+            </article>
+          </div>
+        </section>
+
+        <section className="landing-notice">
+          <div>
+            <span className="landing-kicker">A QUICK HEADS-UP</span>
+            <h2>Arcade first. On-chain when you play.</h2>
+            <p>
+              The current game uses a connected wallet for lives and game actions. Transactions can require POL
+              for network fees, and blockchain rewards are not guaranteed. Only confirm transactions you
+              understand.
+            </p>
+          </div>
+          <Link href="/game" className="landing-notice-link">
+            Ready to play? <ArrowRightIcon className="h-4 w-4" />
+          </Link>
+        </section>
+
+        <footer className="landing-bottom">
+          <span> EAT THE BOP <span> / </span> AN MHGN HOARDER LABS EXPERIENCE</span>
+          <a href="https://github.com/moneyhoardersglobalnetwork/eatthebop" target="_blank" rel="noreferrer">
+            View the project on GitHub
+          </a>
+        </footer>
       </div>
     </>
   );

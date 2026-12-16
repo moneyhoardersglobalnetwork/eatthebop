@@ -1,5 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
-import { ethers } from 'ethers'
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import kaboom from "kaboom";
 import { useAccount } from "wagmi";
@@ -139,7 +138,7 @@ const Game = () => {
   };
 
   return (
-    <div>
+    <div className="game-screen">
      
       <h1 className="text-3xl text-center my-5">Find the real tokens to win 6 or 6000 in BOP rewards</h1>
       <p className="text-2xl text-center mt-10">Last Eats = {lastNumber?.toString()}</p>

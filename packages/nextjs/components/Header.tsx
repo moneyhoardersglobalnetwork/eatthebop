@@ -2,7 +2,7 @@ import React, { useCallback, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { Bars3Icon, BugAntIcon, MagnifyingGlassIcon, SparklesIcon, PuzzlePieceIcon } from "@heroicons/react/24/outline";
+import { Bars3Icon, BugAntIcon, PuzzlePieceIcon, SparklesIcon } from "@heroicons/react/24/outline";
 import { FaucetButton, RainbowKitCustomConnectButton } from "~~/components/scaffold-eth";
 import { useOutsideClick } from "~~/hooks/scaffold-eth";
 
@@ -13,8 +13,7 @@ const NavLink = ({ href, children }: { href: string; children: React.ReactNode }
   return (
     <Link
       href={href}
-      passHref
-      className={`${
+      className={`nav-link ${
         isActive ? "bg-secondary shadow-md" : ""
       } hover:bg-secondary hover:shadow-md focus:!bg-secondary active:!text-neutral py-1.5 px-3 text-sm rounded-full gap-2 grid grid-flow-col`}
     >
@@ -36,7 +35,7 @@ export const Header = () => {
 
   const navLinks = (
     <>
-    <li>
+      <li>
         <NavLink href="/">Home</NavLink>
       </li>
       <li>
@@ -51,6 +50,12 @@ export const Header = () => {
           Area 2
         </NavLink>
       </li>
+      <li>
+        <NavLink href="/game3">
+          <SparklesIcon className="h-4 w-4" />
+          Area 3
+        </NavLink>
+      </li>
     </>
   );
 
@@ -58,30 +63,27 @@ export const Header = () => {
     <div className="sticky lg:static top-0 navbar bg-base-100 min-h-0 flex-shrink-0 justify-between z-20 shadow-md shadow-secondary px-0 sm:px-2">
       <div className="navbar-start w-auto lg:w-1/2">
         <div className="lg:hidden dropdown" ref={burgerMenuRef}>
-          <label
-            tabIndex={0}
+          <button
+            type="button"
+            aria-label={isDrawerOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isDrawerOpen}
             className={`ml-1 btn btn-ghost ${isDrawerOpen ? "hover:bg-secondary" : "hover:bg-transparent"}`}
-            onClick={() => {
-              setIsDrawerOpen(prevIsOpenState => !prevIsOpenState);
-            }}
+            onClick={() => setIsDrawerOpen(previous => !previous)}
           >
             <Bars3Icon className="h-1/2" />
-          </label>
+          </button>
           {isDrawerOpen && (
             <ul
-              tabIndex={0}
               className="menu menu-compact dropdown-content mt-3 p-2 shadow bg-base-100 rounded-box w-52"
-              onClick={() => {
-                setIsDrawerOpen(false);
-              }}
+              onClick={() => setIsDrawerOpen(false)}
             >
               {navLinks}
             </ul>
           )}
         </div>
-        <Link href="/" passHref className="hidden lg:flex items-center gap-2 ml-4 mr-6 shrink-0">
+        <Link href="/" className="hidden lg:flex items-center gap-2 ml-4 mr-6 shrink-0">
           <div className="flex relative w-10 h-10">
-            <Image alt="SE2 logo" className="cursor-pointer" fill src="/favicon.png" />
+            <Image alt="Eat The BOP logo" className="cursor-pointer" fill src="/favicon.png" />
           </div>
           <div className="flex flex-col">
             <span className="font-bold leading-tight">Eat The BOP</span>
