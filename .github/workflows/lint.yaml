@@ -30,8 +30,20 @@ jobs:
       - name: Install dependencies
         run: yarn install --immutable
 
-      - name: Run hardhat node, deploy contracts (& generate contracts typescript output)
-        run: yarn chain & yarn deploy 
+      - name: Run local Hardhat node and deploy contracts
+        run: |
+          yarn chain > /tmp/eatthebop-hardhat-node.log 2>&1 &
+          node_pid=$!
+          trap 'kill "$node_pid" 2>/dev/null || true' EXIT
+
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail -X POST -H "Content-Type: application/json" --data '{"jsonrpc":"2.0","method":"eth_chainId","params":[],"id":1}' http://127.0.0.1:8545 | grep -q '"result"'; then
+              break
+            fi
+            sleep 1
+          done
+
+          yarn deploy --network localhost 
 
       - name: Run nextjs lint
         run: yarn next:lint --max-warnings=0
