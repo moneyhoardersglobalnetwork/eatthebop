@@ -148,7 +148,7 @@ const Home: NextPage = () => {
               <span className="landing-step-icon"><BoltIcon className="h-6 w-6" /></span>
               <span className="landing-step-number">02 / EXPLORE</span>
               <h3>Navigate the maze</h3>
-              <p>Use the arrow keys or on-screen pad to explore the maze and find pickups.</p>
+              <p>Use arrow keys, WASD, or the on-screen pad to explore the maze and find pickups.</p>
             </article>
             <article className="landing-step">
               <span className="landing-step-icon"><TrophyIcon className="h-6 w-6" /></span>
