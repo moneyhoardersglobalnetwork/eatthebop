@@ -21,9 +21,7 @@ const GameArea2: NextPage = () => {
       </div>
       <div className="text-center mt-8 bg-secondary p-10">
         <h1 className="text-4xl my-0">Bitcoin Territory</h1>
-        <p className="text-neutral">
-          Keep exploring the MHGN arcade and take your maze skills to the next area.
-        </p>
+        <p className="text-neutral">Keep exploring the MHGN arcade and take your maze skills to the next area.</p>
       </div>
     </div>
   );
