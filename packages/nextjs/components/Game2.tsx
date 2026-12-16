@@ -243,7 +243,11 @@ const Game2 = () => {
             type="button"
             disabled={!address}
             className="py-2 px-4 bg-green-500 rounded baseline hover:bg-green-300 disabled:opacity-50"
-            onClick={() => void payGame().catch(() => notification.error("The life purchase failed. Check the reward pool, wallet, and network."))}
+            onClick={() =>
+              void payGame().catch(() =>
+                notification.error("The life purchase failed. Check the reward pool, wallet, and network."),
+              )
+            }
           >
             Buy 6 lives
           </button>
