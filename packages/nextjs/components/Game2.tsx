@@ -64,13 +64,6 @@ const Game2 = () => {
     gameplayRef.current = { address, hasLives: Boolean(life && Number(life) > 0), writeAsync };
   }, [address, life, writeAsync]);
 
-  useEffect(() => {
-    if (canvasRef.current) {
-      return startGame();
-    }
-    return undefined;
-  }, [startGame]);
-
   const startGame = useCallback(() => {
     const k = kaboom({
       global: false,
@@ -162,6 +155,13 @@ const Game2 = () => {
       k.quit();
     };
   }, []);
+
+  useEffect(() => {
+    if (canvasRef.current) {
+      return startGame();
+    }
+    return undefined;
+  }, [startGame]);
 
   return (
     <div className="game-screen">
