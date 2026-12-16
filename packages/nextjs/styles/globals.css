@@ -536,7 +536,7 @@ p {
 
 @media (max-width: 680px) {
   .landing-shell {
-    width: min(100% - 24px, 560px);
+    width: min(calc(100% - 24px), 560px);
     padding-top: 22px;
   }
 
