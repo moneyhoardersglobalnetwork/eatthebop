@@ -7,10 +7,10 @@ const GameArea3: NextPage = () => {
   return (
     <div>
       <Head>
-        <title>Eat The BOP</title>
+        <title>Eat The BOP | Ethereum City</title>
         <meta
           name="description"
-          content="A M.H.G.N dApp Created with 🏗 scaffold-eth-2. The goal is to find the real BOP token on the board. "
+          content="Explore Ethereum City in Eat The BOP, a maze arcade game from MHGN Hoarder Labs."
         />
         {/* We are importing the font this way to lighten the size of SE2. */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,14 +20,8 @@ const GameArea3: NextPage = () => {
         <Game3 />
       </div>
       <div className="text-center mt-8 bg-secondary p-10">
-        <h1 className="text-4xl my-0">Area 3</h1>
-        <p className="text-neutral">
-          Once you're done here.
-          <br /> Check out{" "}
-          <code className="italic bg-base-300 text-base font-bold  px-1">
-            new areas to search
-          </code>{" "}
-        </p>
+        <h1 className="text-4xl my-0">Ethereum City</h1>
+        <p className="text-neutral">You have reached the final area in this arcade run. Return to the arcade to choose another route.</p>
       </div>
       </div>
   );
