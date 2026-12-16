@@ -472,7 +472,7 @@ p {
 
 .game-stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
   width: min(1180px, calc(100% - 32px));
   margin: 22px auto;
@@ -604,6 +604,10 @@ p {
 .game-touch-controls button:nth-child(4) { grid-area: right; }
 
 @media (max-width: 900px) {
+  .game-stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .landing-hero {
     grid-template-columns: minmax(0, 1fr) minmax(230px, 0.8fr);
     gap: 18px;
