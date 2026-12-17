@@ -90,13 +90,13 @@ const Game2 = () => {
       background: [199, 210, 220],
     });
 
-    k.loadSprite("player-down", "assets/player-down.png");
-    k.loadSprite("player-left", "assets/player-left.png");
-    k.loadSprite("player-right", "assets/player-right.png");
-    k.loadSprite("player-up", "assets/player-up.png");
-    k.loadSprite("bopbymhgn", "assets/bop_logo_40x40.png");
-    k.loadSprite("btc", "assets/bitcoin-logo.png");
-    k.loadSprite("roadblock", "assets/roadblock.png");
+    k.loadSprite("player-down", "/assets/player-down.png");
+    k.loadSprite("player-left", "/assets/player-left.png");
+    k.loadSprite("player-right", "/assets/player-right.png");
+    k.loadSprite("player-up", "/assets/player-up.png");
+    k.loadSprite("bopbymhgn", "/assets/bop_logo_40x40.png");
+    k.loadSprite("btc", "/assets/bitcoin-logo.png");
+    k.loadSprite("roadblock", "/assets/roadblock.png");
 
     k.addLevel(
       [
