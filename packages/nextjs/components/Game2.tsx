@@ -6,7 +6,7 @@ import { useAccount } from "wagmi";
 import { useScaffoldContractRead, useScaffoldContractWrite, useScaffoldEventSubscriber } from "~~/hooks/scaffold-eth";
 import { notification } from "~~/utils/scaffold-eth";
 
-const MOVE_SPEED = 150;
+const MOVE_SPEED = 240;
 const BEST_RUN_STORAGE_KEY = "eat-the-bop-area-2-best";
 
 const Game2 = () => {
